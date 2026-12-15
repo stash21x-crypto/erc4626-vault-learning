@@ -19,7 +19,6 @@ contract AaveForkTest is Test {
     AaveV3Strategy strategy;
     address alice = address(0xA11CE);
 
-    /// @dev Selects a mainnet fork when MAINNET_RPC_URL is set; otherwise marks this suite skipped.
     function setUp() public {
         string memory rpc = vm.envOr("MAINNET_RPC_URL", string(""));
         if (bytes(rpc).length == 0) vm.skip(true);
@@ -34,7 +33,6 @@ contract AaveForkTest is Test {
         IERC20(USDC).approve(address(vault), type(uint256).max);
     }
 
-    /// @notice Confirms a supplied USDC position accrues yield and can be redeemed after time passes.
     function test_depositEarnsAaveYield() public {
         vm.prank(alice);
         uint256 shares = vault.deposit(100_000e6, alice);
